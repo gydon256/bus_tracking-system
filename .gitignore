@@ -1,0 +1,35 @@
+# Build output
+build/
+out/
+cmake-build-*/
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+Makefile
+*.o
+*.obj
+*.exe
+*.dll
+*.so
+*.a
+*.lib
+*.pdb
+
+# IDE & editor
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+*.swp
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Cucumber / Ruby
+.bundle/
+Gemfile.lock
+
+# Misc
+*.log
