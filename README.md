@@ -53,8 +53,9 @@ Profile A: window seat, front, quiet ride
 
 ## 2. Use the Gherkin features in Cucumber Studio (Part 3.i & 3.ii)
 
-1. Sign up at [https://studio.cucumber.io](https://studio.cucumber.io) (free
-   tier is enough).
+1. Sign up at [https://studio.cucumberstudio.com/users/sign_up](https://studio.cucumberstudio.com/users/sign_up)
+   (14-day free trial, no credit card required). The product is now
+   hosted by SmartBear; the older `studio.cucumber.io` URL was retired.
 2. Create a new project named **Trinity Travels Bus Booking**.
 3. For each `.feature` file in `features/`, click **+ New Feature**, paste the
    Gherkin contents, and save. Take a screenshot of:

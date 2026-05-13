@@ -867,8 +867,11 @@ translated into **executable, behaviour-driven specifications** using
 
 ### Toolchain installed
 
-- [Cucumber Studio](https://studio.cucumber.io) (web-based) — used to
-  author, group and review the Gherkin features.
+- [CucumberStudio](https://studio.cucumberstudio.com) (web-based, by
+  SmartBear) — used to author, group and review the Gherkin features.
+  *(The product was originally hosted at `studio.cucumber.io`; SmartBear
+  consolidated the brand to one word in 2024 and moved the cloud app to
+  `studio.cucumberstudio.com`.)*
 - [`cucumber-cpp`](https://github.com/cucumber/cucumber-cpp) — provides
   the wire-protocol bridge between the Ruby/Java cucumber runner and the
   C++ step definitions in `step_definitions/`.
@@ -1003,7 +1006,7 @@ five views of the same workspace (`Trinity Travels Bus Booking`):
 
 | # | Screen to capture | What to highlight |
 |---|-------------------|-------------------|
-| 1 | **Project home** (`https://studio.cucumber.io/projects/<id>`) | The "Features" sidebar listing all five `.feature` files. |
+| 1 | **Project home** (`https://studio.cucumberstudio.com/projects/<id>`) | The "Features" sidebar listing all five `.feature` files. |
 | 2 | **Feature view** (`/features/<feature-id>`) | The full Gherkin text of `user_authentication.feature` with syntax highlighting. |
 | 3 | **Scenario view** | One scenario expanded so each Given/When/Then row is visible with its steps. |
 | 4 | **Tags view** | Show how `@authentication`, `@booking`, `@payment`, `@cancellation`, `@ai` tags group the requirements. |
@@ -1478,8 +1481,8 @@ state machine without disrupting the contract.
 4. M. Wynne, A. Hellesoy, and S. Tooke, *The Cucumber Book — Behaviour-
    Driven Development for Testers and Developers*, 2nd ed.,
    Pragmatic Bookshelf, 2017.
-5. Cucumber Ltd., *Cucumber Studio Documentation*, 2024. [Online].
-   Available: https://cucumber.io/docs/studio
+5. SmartBear Software, *CucumberStudio Documentation*, 2025. [Online].
+   Available: https://support.smartbear.com/cucumberstudio/docs/
 6. Cucumber Ltd., *cucumber-cpp — C++ implementation of the wire
    protocol*, GitHub repository, 2024. [Online]. Available:
    https://github.com/cucumber/cucumber-cpp
