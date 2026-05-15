@@ -38,21 +38,23 @@
 ## Table of Contents
 
 1. [Abstract](#abstract)
-2. [Part One — Requirements Elicitation and Analysis](#part-one--requirements-elicitation-and-analysis)
-   - 1.1 [Statement of Need, Scope, and Feasibility](#11-statement-of-need-scope-and-feasibility)
-   - 1.2 [List of Requirements (organised by function)](#12-list-of-requirements-organised-by-function)
-   - 1.3 [Usage Scenarios, Actors and Use Cases](#13-usage-scenarios-actors-and-use-cases)
-   - 1.4 [Document-Based vs. Modern Requirements Management Tools](#14-document-based-vs-modern-requirements-management-tools)
-3. [Part Two — Object-Oriented Design and Modelling using UML](#part-two--object-oriented-design-and-modelling-using-uml)
-   - 2.1 [Class Diagram](#21-class-diagram)
-   - 2.2 [Activity Diagram — Change Customer Information](#22-activity-diagram--change-customer-information)
-   - 2.3 [Sequence Diagrams — User Authentication & Booking Confirmation](#23-sequence-diagrams)
-   - 2.4 [Deployment Diagram](#24-deployment-diagram)
-4. [Part Three — Linking UML with BDD using Cucumber Studio](#part-three--linking-uml-with-bdd-using-cucumber-studio)
-   - 3.1 [Gherkin Requirements](#31-gherkin-requirements-cucumber-studio-part-3i)
-   - 3.2 [Executable Requirements (cucumber-cpp)](#32-executable-requirements-part-3ii)
-   - 3.3 [AI Seat-Recommendation Algorithm in C++](#33-ai-seat-recommendation-algorithm-part-3iii)
-   - 3.4 [Change Request — State-Transition Diagram & Process](#34-change-request-management-part-3iv)
+2. [PART ONE: REQUIREMENTS ELICITATION AND ANALYSIS (40 Marks)](#part-one-requirements-elicitation-and-analysis-40-marks)
+   - (i) [Statement of Need, Scope, and Feasibility](#i-statement-of-need-scope-and-feasibility)
+   - (ii) [List of Requirements (Organized by Function)](#ii-list-of-requirements-organized-by-function)
+   - (iii) [Usage Scenarios](#iii-usage-scenarios)
+   - (iv) [Actors and Use Cases with <<include>> and <<extends>> Relationships](#iv-actors-and-use-cases-with-include-and-extends-relationships)
+   - (v) [Document-Based vs. Modern Requirements Management Tools](#v-document-based-vs-modern-requirements-management-tools)
+3. [PART TWO: OO DESIGN AND MODELLING USING UML (40 Marks)](#part-two-oo-design-and-modelling-using-uml-40-marks)
+   - (i) [Class Diagram](#i-class-diagram)
+   - (ii) [Activity Diagram — Change Customer Information](#ii-activity-diagram--change-customer-information)
+   - (iii) [Sequence Diagrams — User Authentication & Booking Confirmation](#iii-sequence-diagrams--user-authentication--booking-confirmation)
+   - (iv) [Deployment Diagram](#iv-deployment-diagram)
+4. [PART THREE: LINK UML WITH BDD USING CUCUMBER STUDIO (40 Marks)](#part-three-link-uml-with-bdd-using-cucumber-studio-40-marks)
+   - (i) [Cucumber Studio Installation and Setup](#i-cucumber-studio-installation-and-setup)
+   - (ii) [Gherkin Requirements — Features and Scenarios](#ii-gherkin-requirements--features-and-scenarios)
+   - (iii) [Executable Requirements in Cucumber Studio for C++](#iii-executable-requirements-in-cucumber-studio-for-c)
+   - (iv) [AI Seat-Recommendation Algorithm in C++](#iv-ai-seat-recommendation-algorithm-in-c)
+   - (v) [State-Transition Diagram for Requirement Changes and Change Management Process](#v-state-transition-diagram-for-requirement-changes-and-change-management-process)
 5. [Conclusion](#conclusion)
 6. [References](#references)
 
@@ -81,9 +83,9 @@ Subscription and Card-Processing module.
 
 ---
 
-## Part One — Requirements Elicitation and Analysis
+## PART ONE: REQUIREMENTS ELICITATION AND ANALYSIS (40 Marks)
 
-### 1.1 Statement of Need, Scope, and Feasibility
+### (i) Statement of Need, Scope, and Feasibility
 
 #### 1.1.1 Statement of Need
 
@@ -141,7 +143,7 @@ business case justifies the investment.
 
 ---
 
-### 1.2 List of Requirements (organised by function)
+### 1.2List of Requirements (ooganissd by ffnction)
 
 Each requirement carries an **ID**, a **type** (FR=functional,
 NFR=non-functional), a **priority** (M=Must, S=Should, C=Could,
@@ -223,7 +225,7 @@ W=Won't-yet — MoSCoW), and the **source** of elicitation.
 
 ---
 
-### 1.3 Usage Scenarios, Actors and Use Cases
+### 1.3sage Scenarios, , Actors and Use CasesActors and Use Cases
 
 #### 1.3.1 Actors
 
@@ -246,7 +248,7 @@ W=Won't-yet — MoSCoW), and the **source** of elicitation.
 > dashed lines with the stereotypes `«include»` and `«extend»` for the
 > dotted edges above.
 
-#### 1.3.3 Use Case Catalogue (with `<<include>>` / `<<extend>>`)
+#### Use Case Catalogue (with `<<include>>` / `<<extend>>`)
 
 | ID | Use Case | Primary Actor | Includes | Extends |
 |----|----------|---------------|----------|---------|
@@ -298,7 +300,7 @@ W=Won't-yet — MoSCoW), and the **source** of elicitation.
 
 ---
 
-### 1.4 Document-Based vs. Modern Requirements Management Tools
+### (v) Document-Based vs. Modern Requirements Management Tools
 
 #### 1.4.1 Shortcomings of a Document-Based Approach
 
@@ -352,14 +354,14 @@ Cucumber Studio API.
 
 ---
 
-## Part Two — Object-Oriented Design and Modelling using UML
+## PART TWO: OO DESIGN AND MODELLING USING UML (40 Marks)
 
 All diagrams in this section are rendered with **Mermaid** (so they remain
 versionable inside the Markdown source). Each diagram is followed by a
 short *"Lucidchart redraw tip"* describing which shapes/connectors to use
 when reproducing the polished version for the printed submission.
 
-### 2.1 Class Diagram
+### (i) Class Diagram
 
 The class diagram captures the structural model of the AI-Powered Bus
 Booking System: classes, their attributes, operations, and the
@@ -392,7 +394,7 @@ multiplicities at the ends; dependency (`..>`) = dashed open arrow.
 
 ---
 
-### 2.2 Activity Diagram — Change Customer Information
+### (ii) Activity Diagram — Change Customer Information
 
 [INSERT IMAGE: screenshots/uml_04_activity.png]
 
@@ -404,12 +406,12 @@ filled circle for **Start** and a bull's-eye for **End**.
 
 ---
 
-### 2.3 Sequence Diagrams
+### (iii) Sequence Diagrams — User Authentication & Booking Confirmation
 
 Both sequence diagrams follow the *boundary-control-entity* convention so
 that each lifeline maps neatly to a class on the class diagram of §2.1.
 
-#### 2.3.1 Sequence Diagram — User Authentication
+#### Sequence Diagram — User Authentication
 
 ```mermaid
 sequenceDiagram
@@ -452,7 +454,7 @@ lifeline is a labelled box at the top with a vertical dashed line below
 it. Use solid arrows for synchronous calls, dashed arrows for returns,
 and the *combined fragment* shape for the `alt` / `opt` blocks.
 
-#### 2.3.2 Sequence Diagram — Booking Confirmation
+#### Sequence Diagram — Booking Confirmation
 
 [INSERT IMAGE: screenshots/uml_03_sequence.png]
 
@@ -462,7 +464,7 @@ stereotypes to make their *external* nature explicit.
 
 ---
 
-### 2.4 Deployment Diagram
+### (iv) Deployment Diagram
 
 The deployment diagram shows the physical nodes (devices, execution
 environments) and the artefacts that run on them.
@@ -522,14 +524,16 @@ labels for full UML compliance.
 
 ---
 
-## Part Three — Linking UML with BDD using Cucumber Studio
+## PART THREE: LINK UML WITH BDD USING CUCUMBER STUDIO (40 Marks)
 
 The use cases identified in §1.3 and the design objects of §2 are now
 translated into **executable, behaviour-driven specifications** using
 **Cucumber Studio** as the requirements-management tool and
 **`cucumber-cpp`** as the runner for our C++17 implementation.
 
-### Toolchain installed
+### (i) Cucumber Studio Installation and Setup
+
+**Toolchain installed:**
 
 - [CucumberStudio](https://studio.cucumberstudio.com) (web-based, by
   SmartBear) — used to author, group and review the Gherkin features.
@@ -543,7 +547,7 @@ translated into **executable, behaviour-driven specifications** using
   compilation. (Detailed install steps are in
   [`README.md`](./README.md).)
 
-### 3.1 Gherkin Requirements (Cucumber Studio, Part 3.i)
+### (ii) Gherkin Requirements — Features and Scenarios
 
 We organised the requirements into **five features**, each one mapping
 directly to one or more use cases identified in §1.3 and to one or more
@@ -683,7 +687,7 @@ five views of the same workspace (`Trinity Travels Bus Booking`):
 
 ---
 
-### 3.2 Executable Requirements (Part 3.ii)
+### (iii) Executable Requirements in Cucumber Studio for C++
 
 The Gherkin scenarios above are bound to C++ step definitions located in
 [`step_definitions/`](./step_definitions/). Every Given/When/Then in
@@ -795,7 +799,7 @@ The following screenshots demonstrate the executable requirements in Cucumber St
 
 ---
 
-### 3.3 AI Seat-Recommendation Algorithm (Part 3.iii)
+### (iv) AI Seat-Recommendation Algorithm in C++
 
 The AI module ranks every free seat by a **weighted sum of four
 sub-scores**, each normalised to `[0, 1]`. The weights are configurable so
@@ -973,7 +977,7 @@ Saved as `screenshots/cs_10_*.png` … `cs_13_*.png`.
 
 ---
 
-### 3.4 Change Request Management (Part 3.iv)
+### (v) State-Transition Diagram for Requirement Changes and Change Management Process
 
 A new high-priority change request has been received from the management
 of Trinity Travels: deliver a **Membership Subscription and Card-Processing**
@@ -981,7 +985,7 @@ add-on. The change is expected to **increase the budget but not the
 overall project schedule**. We treat the request through the formal
 Change-Control process described below.
 
-#### 3.4.1 State-Transition Diagram for a Requirement Change
+#### State-Transition Diagram for a Requirement Change
 
 [INSERT IMAGE: screenshots/uml_05_state.png]
 
@@ -990,7 +994,7 @@ Each state is a rounded rectangle; `[*]` is the initial/final pseudo-state
 (filled black circle for initial, bull's-eye for final). Transitions are
 arrows labelled with the triggering event/condition.
 
-#### 3.4.2 Change-Management Process for the Membership Subscription Add-On
+#### Change-Management Process for the Membership Subscription Add-On
 
 The state diagram above is enacted by our team through the seven-stage
 process described below. Each stage references the state(s) it advances.
