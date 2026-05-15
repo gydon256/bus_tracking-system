@@ -238,86 +238,7 @@ W=Won't-yet — MoSCoW), and the **source** of elicitation.
 
 #### 1.3.2 Use Case Diagram
 
-The diagram below approximates a UML use-case diagram in Mermaid. Solid
-lines are associations (actor↔use case), dotted lines are
-`<<include>>` / `<<extend>>` relationships.
-
-```mermaid
-flowchart LR
-    %% Actors
-    C(["Customer"]):::actor
-    BC(["Booking Clerk"]):::actor
-    AD(["Admin"]):::actor
-    PG(["Payment Gateway"]):::sysActor
-    NS(["Notification Service"]):::sysActor
-    AI(["AI Recommender"]):::sysActor
-    DP(["Demand Predictor"]):::sysActor
-    DR(["Driver"]):::actor
-
-    subgraph SYSTEM["AI-Powered Bus Booking System"]
-        UC1((Register))
-        UC2((Login))
-        UC3((Search Trip))
-        UC4((Select Seat))
-        UC5((Get AI Seat Recommendation))
-        UC6((Book Seat))
-        UC7((Make Payment))
-        UC7a((Validate Payment))
-        UC8((Cancel Booking))
-        UC9((Auto-Cancel No-Show))
-        UC10((Change Profile))
-        UC11((Manage Buses & Trips))
-        UC12((Generate Reports))
-        UC13((Predict Demand))
-        UC14((Send Notification))
-        UC15((View Boarding Manifest))
-    end
-
-    %% Customer associations
-    C --- UC1
-    C --- UC2
-    C --- UC3
-    C --- UC4
-    C --- UC6
-    C --- UC7
-    C --- UC8
-    C --- UC10
-
-    %% Clerk
-    BC --- UC2
-    BC --- UC6
-    BC --- UC7
-
-    %% Admin
-    AD --- UC2
-    AD --- UC11
-    AD --- UC12
-
-    %% Driver
-    DR --- UC15
-
-    %% External system actors
-    PG --- UC7a
-    NS --- UC14
-    AI --- UC5
-    DP --- UC13
-
-    %% include relationships  (dashed -.->|<<include>>|)
-    UC6 -. "&laquo;include&raquo;" .-> UC2
-    UC7 -. "&laquo;include&raquo;" .-> UC7a
-    UC8 -. "&laquo;include&raquo;" .-> UC2
-    UC11 -. "&laquo;include&raquo;" .-> UC2
-    UC12 -. "&laquo;include&raquo;" .-> UC2
-
-    %% extend relationships
-    UC5 -. "&laquo;extend&raquo;" .-> UC4
-    UC9 -. "&laquo;extend&raquo;" .-> UC8
-    UC13 -. "&laquo;extend&raquo;" .-> UC11
-    UC14 -. "&laquo;extend&raquo;" .-> UC6
-
-    classDef actor fill:#fff,stroke:#222,stroke-width:1.5px,color:#222;
-    classDef sysActor fill:#eef,stroke:#226,stroke-dasharray:4 2,color:#226;
-```
+![UML Use Case Diagram](screenshots/uml_01_use_case.png)
 
 > **Lucidchart redraw tip:** Use the *UML Use Case* shape library. Place
 > stick-figure actors on the left and right of an oval-bordered system
@@ -445,182 +366,7 @@ Booking System: classes, their attributes, operations, and the
 relationships between them (inheritance, composition, aggregation, plain
 association).
 
-```mermaid
-classDiagram
-    direction LR
-
-    class User {
-      <<abstract>>
-      -userId : string
-      -email : string
-      -fullName : string
-      -phone : string
-      -passwordHash : string
-      +login(email, pwd) bool
-      +logout() void
-      +changeProfile(info) void
-    }
-
-    class Customer {
-      -customerId : string
-      -loyaltyPoints : int
-      +bookSeat(trip, seat) Booking
-      +cancelBooking(bookingId) bool
-      +viewBookings() List~Booking~
-    }
-
-    class Admin {
-      -adminId : string
-      -role : string
-      +addBus(bus) void
-      +scheduleTrip(trip) void
-      +generateReport(period) Report
-    }
-
-    class BookingClerk {
-      -clerkId : string
-      -counter : string
-      +bookForWalkIn(customer, trip) Booking
-    }
-
-    class Bus {
-      -numberPlate : string
-      -busNumber : string
-      -capacity : int
-      -layoutRows : int
-      -layoutCols : int
-      +listSeats() List~Seat~
-    }
-
-    class Trip {
-      <<abstract>>
-      -tripId : string
-      -date : Date
-      -departureTime : Time
-      -fareUgx : int
-      -origin : Station
-      -destination : Station
-      +getSchedule() Schedule
-      +freeSeats() int
-    }
-
-    class NormalTrip {
-      -intermediateStations : List~Station~
-      +listStops() List~Station~
-    }
-
-    class ExpressTrip {
-      -estimatedSpeedKmH : int
-      +listStops() List~Station~
-    }
-
-    class Schedule {
-      -scheduleId : string
-      -departureTime : Time
-      -arrivalTime : Time
-      -breaks : List~RestArea~
-    }
-
-    class Station {
-      -stationId : string
-      -name : string
-      -region : string
-    }
-
-    class RestArea {
-      -name : string
-      -kmFromOrigin : int
-      -breakMinutes : int
-    }
-
-    class Seat {
-      -label : string
-      -row : int
-      -col : int
-      -isWindow : bool
-      -isAisle : bool
-      -isOccupied : bool
-    }
-
-    class Booking {
-      -bookingId : string
-      -status : BookingStatus
-      -createdAt : DateTime
-      +confirm() void
-      +cancel() void
-    }
-
-    class Payment {
-      <<abstract>>
-      -paymentId : string
-      -amountUgx : int
-      -method : PaymentMethod
-      -timestamp : DateTime
-      +process() Result
-    }
-
-    class VisaPayment {
-      -cardLast4 : string
-      -authCode : string
-      +process() Result
-    }
-
-    class MobileMoneyPayment {
-      -msisdn : string
-      -txnRef : string
-      +process() Result
-    }
-
-    class CashOnBoardPayment {
-      -collectedBy : string
-      +process() Result
-    }
-
-    class SeatRecommender {
-      -weights : Weights
-      +recommend(layout, prefs, n) List~Recommendation~
-      +scoreSeat(seat, layout, prefs) double
-    }
-
-    class DemandPredictor {
-      -model : MLModel
-      +forecast(route, horizon) DemandReport
-    }
-
-    class Notification {
-      -channel : Channel
-      -message : string
-      +send(to) bool
-    }
-
-    %% Relationships
-    User <|-- Customer
-    User <|-- Admin
-    User <|-- BookingClerk
-
-    Trip <|-- NormalTrip
-    Trip <|-- ExpressTrip
-
-    Payment <|-- VisaPayment
-    Payment <|-- MobileMoneyPayment
-    Payment <|-- CashOnBoardPayment
-
-    Bus "1" *-- "many" Seat : composition
-    Trip "1" o-- "1" Bus : aggregation
-    Trip "1" o-- "1" Schedule
-    Schedule "1" *-- "*" RestArea
-    NormalTrip "1" o-- "*" Station : intermediateStations
-
-    Customer "1" --> "*" Booking : makes
-    Booking "1" --> "1" Trip : for
-    Booking "1" --> "1" Seat : reserves
-    Booking "1" o-- "0..1" Payment : paid by
-
-    Customer "1" --> "*" Notification : receives
-    SeatRecommender ..> Bus : uses
-    SeatRecommender ..> Customer : reads preferences from
-    DemandPredictor ..> Trip : analyses
-```
+![UML Class Diagram](screenshots/uml_02_class.png)
 
 **Lucidchart redraw tip.** Use the *UML Class* shape library. Each class
 is a three-compartment rectangle (name | attributes | operations).
@@ -648,48 +394,7 @@ multiplicities at the ends; dependency (`..>`) = dashed open arrow.
 
 ### 2.2 Activity Diagram — Change Customer Information
 
-The activity diagram below shows the swimlanes for the
-**Change Customer Information** use case (UC10). Mermaid's `flowchart`
-syntax is used with `subgraph` blocks to render the swimlanes.
-
-```mermaid
-flowchart TB
-    subgraph Customer
-        A1([Start])
-        A2[Open Profile screen]
-        A3[Edit name / phone / email]
-        A4[Submit changes]
-        A12[(Receive confirmation)]
-        A13([End])
-    end
-
-    subgraph WebApp [Web / Mobile App]
-        A5[Validate form fields]
-        A6{Valid?}
-        A7[Show inline errors]
-        A8[Send PATCH /profile]
-    end
-
-    subgraph BookingSystem [Booking System Backend]
-        A9{Session valid?}
-        A10[Reject 401]
-        A11[Update profile in DB]
-        A14[Emit ProfileUpdated event]
-    end
-
-    subgraph DB [Database]
-        A15[(Persist changes)]
-        A16[(Write audit log)]
-    end
-
-    A1 --> A2 --> A3 --> A4 --> A5 --> A6
-    A6 -- No --> A7 --> A3
-    A6 -- Yes --> A8 --> A9
-    A9 -- No --> A10 --> A13
-    A9 -- Yes --> A11 --> A15
-    A11 --> A14 --> A16
-    A14 --> A12 --> A13
-```
+![UML Activity Diagram](screenshots/uml_04_activity.png)
 
 **Lucidchart redraw tip.** Use the *UML Activity* shapes. Draw four
 vertical swimlanes labelled *Customer*, *Web/Mobile App*,
@@ -749,48 +454,7 @@ and the *combined fragment* shape for the `alt` / `opt` blocks.
 
 #### 2.3.2 Sequence Diagram — Booking Confirmation
 
-```mermaid
-sequenceDiagram
-    autonumber
-    actor C as Customer
-    participant UI as BookingScreen
-    participant BC as BookingController
-    participant SR as SeatRecommender
-    participant BS as BookingService
-    participant TR as TripRepository
-    participant PG as PaymentGateway
-    participant NS as NotificationService
-
-    C->>UI: choose trip T101
-    UI->>BC: openSeatMap(tripId)
-    BC->>TR: getTrip(tripId)
-    TR-->>BC: trip + layout
-    BC->>SR: recommend(layout, prefs, top=3)
-    SR-->>BC: [Recommendation]
-    BC-->>UI: seat map + suggestions
-    UI-->>C: show recommendations
-    C->>UI: select seat 1A, pay VISA
-    UI->>BC: bookAndPay(tripId, "1A", VISA)
-    BC->>BS: reserveSeat(user, trip, "1A")
-    BS->>TR: markSeatOccupied(trip, "1A")
-    TR-->>BS: ok
-    BS-->>BC: bookingId BK-0001
-    BC->>PG: charge(35000 UGX, cardToken)
-    alt gateway approves
-        PG-->>BC: APPROVED authCode
-        BC->>BS: confirm(BK-0001, VISA)
-        BS-->>BC: status CONFIRMED
-        BC->>NS: sendBookingConfirmation(BK-0001)
-        NS-->>C: SMS + email
-        BC-->>UI: 200 PAYMENT_SUCCESS
-        UI-->>C: show ticket
-    else gateway declines
-        PG-->>BC: DECLINED reason
-        BC->>BS: markUnpaid(BK-0001)
-        BC-->>UI: 402 PAYMENT_FAILED
-        UI-->>C: prompt retry
-    end
-```
+![UML Sequence Diagram](screenshots/uml_03_sequence.png)
 
 **Lucidchart redraw tip.** Reuse the same UML Sequence library; place the
 `SeatRecommender` and `PaymentGateway` lifelines as **«system»**
@@ -1089,16 +753,45 @@ uploaded to Cucumber Studio's *Test Runs* tab):
 0m1.347s
 ```
 
-#### 3.2.4 Cucumber Studio screenshot guide (Part 3.ii)
+#### 3.2.4 Cucumber Studio screenshots (Part 3.ii)
 
-| # | Screen to capture | What to highlight |
-|---|-------------------|-------------------|
-| 6 | **Test Runs list** | A green run with timestamp and 22 passed scenarios. |
-| 7 | **Run detail view** | Each scenario shown green; the step-definition column shows the C++ file mapping. |
-| 8 | **Failure view** | Temporarily comment out a step definition, re-run, and capture the red failure with the C++ stack trace. Restore the code afterwards. |
-| 9 | **Coverage report** | Cucumber Studio's "Requirements Coverage" gauge showing 100 % of features have at least one passing run. |
+The following screenshots demonstrate the executable requirements in Cucumber Studio, linking Gherkin features to C++ step definitions.
 
-(Screenshots are saved as `screenshots/cs_06_*.png` … `cs_09_*.png`.)
+**Project Dashboard and Feature List**
+
+![CucumberStudio Project Dashboard](screenshots/cs_01_project_dashboard.png)
+
+![CucumberStudio Feature List](screenshots/cs_02_feature_list.png)
+
+**Feature Files**
+
+![User Authentication Feature](screenshots/cs_03_auth_feature.png)
+
+![Seat Booking Feature](screenshots/cs_04_booking_feature.png)
+
+![Payment Processing Feature](screenshots/cs_05_payment_feature.png)
+
+![Cancellation Policy Feature](screenshots/cs_06_cancellation_feature.png)
+
+![AI Seat Recommendation Feature](screenshots/cs_07_recommendation_feature.png)
+
+**Scenario Detail and Test Runs**
+
+![Scenario Detail View](screenshots/cs_08_scenario_detail.png)
+
+![Test Run List](screenshots/cs_09_test_run_list.png)
+
+![Test Run - Passing](screenshots/cs_10_test_run_pass.png)
+
+![Test Run - Failing Step](screenshots/cs_11_test_run_fail.png)
+
+**Binding Proof**
+
+![C++ Step Definition Binding](screenshots/cs_12_binding_proof.png)
+
+**AI Demo Console Output**
+
+![AI Seat Recommendation Demo Output](screenshots/cs_13_demo_console.png)
 
 ---
 
@@ -1290,25 +983,7 @@ Change-Control process described below.
 
 #### 3.4.1 State-Transition Diagram for a Requirement Change
 
-```mermaid
-stateDiagram-v2
-    [*] --> Submitted : CR raised by\nclient/PM/team
-    Submitted --> UnderReview : CCB chair triages
-    Submitted --> Withdrawn   : requester withdraws
-    UnderReview --> ImpactAnalysis : assigned to\nlead engineer
-    UnderReview --> Rejected       : out of scope /\nnot feasible
-    ImpactAnalysis --> Approved : impact acceptable\n(budget +, schedule =)
-    ImpactAnalysis --> Deferred : park for next\nrelease
-    ImpactAnalysis --> Rejected : impact unacceptable
-    Approved --> Scheduled  : added to sprint backlog
-    Scheduled --> Implemented : code + BDD merged
-    Implemented --> Verified : QA + UAT pass
-    Verified --> Closed : signed off in\nCucumber Studio
-    Deferred --> UnderReview : revisited at next\nrelease planning
-    Rejected --> [*]
-    Withdrawn --> [*]
-    Closed --> [*]
-```
+![UML State Diagram](screenshots/uml_05_state.png)
 
 **Lucidchart redraw tip.** Use the *UML State Machine* shape library.
 Each state is a rounded rectangle; `[*]` is the initial/final pseudo-state
