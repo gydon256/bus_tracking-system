@@ -238,7 +238,7 @@ W=Won't-yet — MoSCoW), and the **source** of elicitation.
 
 #### 1.3.2 Use Case Diagram
 
-![UML Use Case Diagram](screenshots/uml_01_use_case.png)
+[INSERT IMAGE: screenshots/uml_01_use_case.png]
 
 > **Lucidchart redraw tip:** Use the *UML Use Case* shape library. Place
 > stick-figure actors on the left and right of an oval-bordered system
@@ -366,7 +366,7 @@ Booking System: classes, their attributes, operations, and the
 relationships between them (inheritance, composition, aggregation, plain
 association).
 
-![UML Class Diagram](screenshots/uml_02_class.png)
+[INSERT IMAGE: screenshots/uml_02_class.png]
 
 **Lucidchart redraw tip.** Use the *UML Class* shape library. Each class
 is a three-compartment rectangle (name | attributes | operations).
@@ -394,7 +394,7 @@ multiplicities at the ends; dependency (`..>`) = dashed open arrow.
 
 ### 2.2 Activity Diagram — Change Customer Information
 
-![UML Activity Diagram](screenshots/uml_04_activity.png)
+[INSERT IMAGE: screenshots/uml_04_activity.png]
 
 **Lucidchart redraw tip.** Use the *UML Activity* shapes. Draw four
 vertical swimlanes labelled *Customer*, *Web/Mobile App*,
@@ -454,7 +454,7 @@ and the *combined fragment* shape for the `alt` / `opt` blocks.
 
 #### 2.3.2 Sequence Diagram — Booking Confirmation
 
-![UML Sequence Diagram](screenshots/uml_03_sequence.png)
+[INSERT IMAGE: screenshots/uml_03_sequence.png]
 
 **Lucidchart redraw tip.** Reuse the same UML Sequence library; place the
 `SeatRecommender` and `PaymentGateway` lifelines as **«system»**
@@ -759,39 +759,39 @@ The following screenshots demonstrate the executable requirements in Cucumber St
 
 **Project Dashboard and Feature List**
 
-![CucumberStudio Project Dashboard](screenshots/cs_01_project_dashboard.png)
+[INSERT IMAGE: screenshots/cs_01_project_dashboard.png]
 
-![CucumberStudio Feature List](screenshots/cs_02_feature_list.png)
+[INSERT IMAGE: screenshots/cs_02_feature_list.png]
 
 **Feature Files**
 
-![User Authentication Feature](screenshots/cs_03_auth_feature.png)
+[INSERT IMAGE: screenshots/cs_03_auth_feature.png]
 
-![Seat Booking Feature](screenshots/cs_04_booking_feature.png)
+[INSERT IMAGE: screenshots/cs_04_booking_feature.png]
 
-![Payment Processing Feature](screenshots/cs_05_payment_feature.png)
+[INSERT IMAGE: screenshots/cs_05_payment_feature.png]
 
-![Cancellation Policy Feature](screenshots/cs_06_cancellation_feature.png)
+[INSERT IMAGE: screenshots/cs_06_cancellation_feature.png]
 
-![AI Seat Recommendation Feature](screenshots/cs_07_recommendation_feature.png)
+[INSERT IMAGE: screenshots/cs_07_recommendation_feature.png]
 
 **Scenario Detail and Test Runs**
 
-![Scenario Detail View](screenshots/cs_08_scenario_detail.png)
+[INSERT IMAGE: screenshots/cs_08_scenario_detail.png]
 
-![Test Run List](screenshots/cs_09_test_run_list.png)
+[INSERT IMAGE: screenshots/cs_09_test_run_list.png]
 
-![Test Run - Passing](screenshots/cs_10_test_run_pass.png)
+[INSERT IMAGE: screenshots/cs_10_test_run_pass.png]
 
-![Test Run - Failing Step](screenshots/cs_11_test_run_fail.png)
+[INSERT IMAGE: screenshots/cs_11_test_run_fail.png]
 
 **Binding Proof**
 
-![C++ Step Definition Binding](screenshots/cs_12_binding_proof.png)
+[INSERT IMAGE: screenshots/cs_12_binding_proof.png]
 
 **AI Demo Console Output**
 
-![AI Seat Recommendation Demo Output](screenshots/cs_13_demo_console.png)
+[INSERT IMAGE: screenshots/cs_13_demo_console.png]
 
 ---
 
@@ -983,7 +983,7 @@ Change-Control process described below.
 
 #### 3.4.1 State-Transition Diagram for a Requirement Change
 
-![UML State Diagram](screenshots/uml_05_state.png)
+[INSERT IMAGE: screenshots/uml_05_state.png]
 
 **Lucidchart redraw tip.** Use the *UML State Machine* shape library.
 Each state is a rounded rectangle; `[*]` is the initial/final pseudo-state
